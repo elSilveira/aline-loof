@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="https://painel-aureon.vercel.app/painel.js" data-projeto="aline-loof"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal · Aline Loof</title>
+<meta name="description" content="Journal de Aline Loof: repertório e reflexões sobre imagem, identidade, moda e marca pessoal.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/atelie.css">
+<link rel="stylesheet" href="assets/cena.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-pagina="journal" class="noir interna">
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow rv">Journal</span>
+      <h1 class="rv">Repertório <em>& reflexões.</em></h1>
+      <p class="lead rv">A imagem, por si só, chama a atenção. O repertório constrói e sustenta o posicionamento.</p>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap"><div class="journal" id="artigos" style="margin-top:0;row-gap:70px"></div></div>
+  </section>
+</main>
+<script>
+// Artigos vêm do painel em window.PAINEL.artigos, se existir
+var ART = (window.PAINEL && Array.isArray(PAINEL.artigos) && PAINEL.artigos.length) ? PAINEL.artigos : [
+ {categoria:"Imagem & posicionamento",titulo:"A imagem chama a atenção. O repertório sustenta o posicionamento.",resumo:"Por que estética sem repertório não sustenta percepção de valor."},
+ {categoria:"Identidade & comportamento",titulo:"Sente-se na sua cadeira.",resumo:"Sobre ocupar o próprio lugar — e o que a imagem tem a ver com isso."},
+ {categoria:"Moda & estilo",titulo:"Seu armário é uma autobiografia.",resumo:"O que as peças que você guarda contam sobre a sua história."},
+ {categoria:"Marca pessoal",titulo:"Autenticidade não é uma estética.",resumo:"Quando a busca por ser autêntica vira só mais um uniforme."}
+];
+var f=["","b","d","c"];
+document.getElementById("artigos").innerHTML=ART.map(function(a,i){
+  return '<article class="rv">'+(a.foto?'<div class="foto"><img src="'+(window.PAINEL_URL||String)(a.foto)+'" alt="" loading="lazy"></div>':'<div class="foto '+f[i%4]+'"></div>')+
+  '<span class="eyebrow">'+a.categoria+'</span><h3>'+a.titulo+'</h3><p>'+(a.resumo||"")+'</p>'+(a.link?'<p style="margin-top:18px"><a class="link" href="'+a.link+'" target="_blank" rel="noopener">Ler</a></p>':'')+'</article>';
+}).join("");
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/atelie.js"></script>
+<script src="assets/cena.js"></script>
+<script src="assets/tech.js"></script>
+<script src="assets/geral.js"></script>
+<script src="assets/cena3d.js"></script>
+</body></html>

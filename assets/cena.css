@@ -1,0 +1,69 @@
+/* Cenas de rolagem: janela que se abre, galeria horizontal e cartões empilhados */
+
+/* A) faixa de seda */
+.seda-bloco{position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(150deg,#4a4540,#1f1d1b);color:var(--off);padding:120px 24px}
+.seda-txt{position:relative;z-index:1}
+.seda-bloco .eyebrow{color:var(--greige)}
+.seda-bloco h2{font-size:clamp(48px,9vw,140px);line-height:.95;will-change:transform}
+@media(max-width:560px){.seda-bloco{min-height:70vh}.seda-bloco .eyebrow{letter-spacing:.18em;font-size:10px}}
+
+@media (prefers-reduced-motion:reduce){
+  .horiz-pin{position:relative;height:auto;padding:90px 0;overflow-x:auto}
+  .projeto{position:static!important}
+}
+
+@media(max-width:560px){.zoom-txt small{letter-spacing:.18em;font-size:9px;padding:0 20px}}
+
+/* carrossel livre */
+.carrossel{display:flex!important;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:clamp(16px,2.4vw,30px);margin:60px calc(50% - 50vw) 0;padding:0 max(32px,calc((100vw - 1240px)/2 + 32px)) 10px;cursor:grab;-webkit-overflow-scrolling:touch;scroll-padding:0 32px}
+.carrossel::-webkit-scrollbar{display:none}
+.carrossel.pega{cursor:grabbing}
+.carrossel .card{flex:none;width:min(74vw,360px);transition:transform .2s linear;user-select:none;-webkit-user-drag:none}
+.carrossel .card .foto{pointer-events:none}
+.horiz-cont{font-family:var(--serif);font-size:15px;color:var(--greige);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.carrossel{padding:0 22px 10px;scroll-snap-type:x mandatory}.carrossel .card{scroll-snap-align:start}}
+
+/* seda WebGL */
+.seda{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s;z-index:0;pointer-events:none}
+.seda.on{opacity:1}
+.zoom-janela .seda{z-index:0}
+.com-seda{position:relative;overflow:hidden}
+.com-seda>*:not(.seda):not(.gigante){position:relative;z-index:1}
+.intro.com-seda>*:not(.seda){z-index:1}
+.seda-clara .seda.on{opacity:.22}
+/* status ao vivo */
+.status{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.08em;color:#6a6560;margin-bottom:26px;border:1px solid #e4e0d8;border-radius:999px;padding:7px 14px 7px 12px;align-self:flex-start;background:rgba(255,255,255,.6);backdrop-filter:blur(6px)}
+.status i,.status-rod i{width:7px;height:7px;border-radius:50%;background:#6b8f63;box-shadow:0 0 0 0 rgba(107,143,99,.6);animation:pulsa 2s infinite;display:inline-block}
+.status b,.status-rod b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--chumbo)}
+.status-rod{display:inline-flex;align-items:center;gap:8px}.status-rod b{color:var(--off)}
+@keyframes pulsa{70%{box-shadow:0 0 0 8px rgba(107,143,99,0)}100%{box-shadow:0 0 0 0 rgba(107,143,99,0)}}
+@media(max-width:560px){.status{font-size:10px;letter-spacing:.04em}}
+.seda{position:absolute!important;inset:0!important}
+.seda{z-index:0!important}.seda-txt,.com-seda>*:not(.seda){z-index:4!important}
+/* cursor: só aparece o círculo "Abrir" sobre os cards; no resto, cursor normal e discreto */
+body.com-cursor,body.com-cursor a,body.com-cursor button{cursor:auto!important}
+body.com-cursor a,body.com-cursor button,body.com-cursor summary{cursor:pointer!important}
+.cur{display:none!important}
+.cur-a{opacity:0!important;transform-origin:center;transition:opacity .35s,width .45s,height .45s,margin .45s!important}
+.cur-a.grande{opacity:1!important;mix-blend-mode:normal;background:rgba(41,41,41,.9)!important;color:var(--off)!important;border:0}
+
+/* ===== sem distorções: nada de inclinar/entortar cards ===== */
+.tilt,.card .foto,.journal .foto,.works .foto{transform:none!important}
+.carrossel .card{transform:none!important}
+
+/* ===== placas premium no lugar das fotos (até chegarem as reais) ===== */
+.foto{background:radial-gradient(120% 80% at 20% 0%,#4a4541 0%,#2b2927 45%,#1c1b1a 100%)!important;filter:none!important}
+.foto.b{background:radial-gradient(120% 80% at 80% 0%,#d9d4cb 0%,#b8b3aa 55%,#958f86 100%)!important}
+.foto.c{background:radial-gradient(120% 80% at 30% 0%,#5a4a40 0%,#3d322b 50%,#241e1a 100%)!important}
+.foto.d{background:radial-gradient(120% 80% at 50% 0%,#f6f4ef 0%,#e6e2da 60%,#cfcac1 100%)!important}
+.foto>.mono{position:absolute;inset:14px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.foto.b>.mono,.foto.d>.mono{border-color:rgba(41,41,41,.14)}
+.foto>.mono b{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(48px,7vw,110px);letter-spacing:-.02em;color:rgba(255,255,255,.12);transition:color .8s,letter-spacing .8s}
+.foto.b>.mono b,.foto.d>.mono b{color:rgba(41,41,41,.12)}
+.foto>.mono:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;transition:background-position 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .foto>.mono:after,.journal a:hover .foto>.mono:after,.journal article:hover .foto>.mono:after,.works .w:hover .foto>.mono:after{background-position:-20% 0}
+.card:hover .foto>.mono b,.works .w:hover .foto>.mono b{letter-spacing:.08em;color:rgba(255,255,255,.22)}
+.foto[data-legenda]:after{z-index:2;left:30px;bottom:28px}
+.card .foto,.works .foto,.journal .foto{transition:clip-path 1.4s cubic-bezier(.76,0,.24,1),box-shadow .6s}
+.card:hover .foto,.works .w:hover .foto{box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.works small{display:block;margin:18px 0 6px}.works h3{margin-top:0}.journal .eyebrow{display:block}

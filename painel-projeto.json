@@ -1,0 +1,37 @@
+{
+  "id": "aline-loof",
+  "nome": "Aline Loof",
+  "campos": [
+    {"key":"_c","label":"Contato","type":"titulo"},
+    {"key":"whatsapp","label":"WhatsApp (só números, com 55 e DDD)","type":"text","dica":"Todos os botões de WhatsApp usam este número."},
+    {"key":"msgWhats","label":"Mensagem pronta do WhatsApp","type":"textarea"},
+    {"key":"email","label":"E-mail","type":"text"},
+    {"key":"atendimento","label":"Atendimento","type":"text"},
+    {"key":"_r","label":"Redes sociais","type":"titulo"},
+    {"key":"instagram","label":"Instagram","type":"url"},
+    {"key":"_h","label":"Página inicial","type":"titulo"},
+    {"key":"heroTitulo","label":"Título de abertura","type":"text"},
+    {"key":"heroSub","label":"Subtítulo","type":"text"},
+    {"key":"manifesto","label":"Frase manifesto","type":"textarea"},
+    {"key":"_m","label":"Mentorias","type":"titulo"},
+    {"key":"proximaTurma","label":"Próxima turma","type":"text","dica":"Ex.: Turma de março — inscrições abertas."},
+    {"key":"_a","label":"Aviso (opcional)","type":"titulo"},
+    {"key":"aviso","label":"Aviso no topo do site","type":"text"},
+    {"key":"_p","label":"Projetos","type":"titulo"},
+    {"key":"projetos","label":"Projetos","type":"list","item":"projeto","fields":[{"key":"titulo","label":"Título","type":"text"},{"key":"texto","label":"Descrição","type":"textarea"},{"key":"tags","label":"Tags","type":"text"},{"key":"paraQuem","label":"Para quem","type":"textarea"},{"key":"etapas","label":"Etapas","type":"textarea"},{"key":"entregaveis","label":"Entregáveis","type":"textarea"},{"key":"modalidade","label":"Modalidade","type":"text"},{"key":"foto","label":"Foto","type":"image"}]},
+    {"key":"_j","label":"Journal","type":"titulo"},
+    {"key":"artigos","label":"Artigos","type":"list","item":"artigo","fields":[{"key":"categoria","label":"Categoria","type":"text"},{"key":"titulo","label":"Título","type":"text"},{"key":"resumo","label":"Resumo","type":"textarea"},{"key":"link","label":"Link (Reel ou artigo)","type":"url"},{"key":"foto","label":"Foto","type":"image"}]}
+  ],
+  "conteudo": {
+    "whatsapp":"5545999999999",
+    "msgWhats":"Olá, Aline! Gostaria de conversar sobre um projeto.",
+    "email":"contato@alineloof.com.br",
+    "atendimento":"Presencial em Toledo – PR e online",
+    "instagram":"https://www.instagram.com/alineloof",
+    "heroTitulo":"Muito mais do que consultoria de imagem.",
+    "heroSub":"Imagem, comunicação e marca pessoal, estrategicamente construídas.",
+    "manifesto":"Roupas, por si só, são apenas tecidos. Imagem é comunicação.",
+    "proximaTurma":"Próxima turma: inscrições em breve.",
+    "aviso":""
+  }
+}

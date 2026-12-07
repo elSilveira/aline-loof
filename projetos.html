@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="https://painel-aureon.vercel.app/painel.js" data-projeto="aline-loof"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projetos · Aline Loof</title>
+<meta name="description" content="Projetos personalizados de imagem, estilo, armário, personal shopping, marca pessoal, direção criativa e projetos corporativos.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/atelie.css">
+<link rel="stylesheet" href="assets/cena.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-pagina="projetos" class="noir interna">
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow rv">Projetos</span>
+      <h1 class="rv">Cada identidade carrega uma história. <em>Cada projeto, uma intenção.</em></h1>
+      <p class="lead rv">Meus projetos são desenvolvidos de forma personalizada, considerando a identidade, o momento de vida e os objetivos de cada cliente. Da construção interna à materialização estética, cada etapa possui uma intenção estratégica.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap" id="lista"></div>
+  </section>
+
+  <section class="manifesto dark">
+    <div class="narrow rv"><blockquote style="font-size:clamp(30px,4vw,52px)">Seu armário é uma autobiografia.</blockquote><p style="margin-top:50px"><a class="btn" href="contato.html">Solicitar proposta personalizada</a></p></div>
+  </section>
+
+  <section>
+    <div class="narrow faq">
+      <div class="rv" style="margin-bottom:40px"><span class="eyebrow">F.A.Q.</span><h2>Perguntas frequentes.</h2></div>
+      <details><summary>Você trabalha com pacotes?</summary><p>Não. Cada projeto é construído a partir da sua identidade, do seu momento e dos seus objetivos. Depois de uma conversa inicial, elaboro uma proposta sob medida.</p></details>
+      <details><summary>Preciso contratar a consultoria completa?</summary><p>Não necessariamente. Existem projetos direcionados — como Cores, Formas & Estilo, Arquitetura de Armário ou Personal Shopping — que podem ser contratados de forma independente.</p></details>
+      <details><summary>Você atende online?</summary><p>Sim. Atendo presencialmente em Toledo – PR e região, e online para todo o Brasil e exterior. A modalidade é definida conforme o projeto.</p></details>
+      <details><summary>Preciso renovar todo o meu armário?</summary><p>Não. O trabalho parte do aproveitamento estratégico das peças que você já tem. As novas aquisições são pontuais e intencionais.</p></details>
+      <details><summary>A consultoria é apenas para mulheres?</summary><p>Não. Atendo pessoas que desejam construir uma imagem coerente com quem são — mulheres e homens, em diferentes momentos de vida e carreira.</p></details>
+      <details><summary>Como funciona o investimento?</summary><p>O investimento é apresentado em uma proposta personalizada, elaborada após nossa conversa inicial, de acordo com o escopo e as etapas do seu projeto.</p></details>
+      <details><summary>Você atende empresas?</summary><p>Sim. Conheça os <a class="link" href="#corporativos">Projetos Corporativos</a>: consultoria empresarial, talks, workshops e dress code.</p></details>
+      <details><summary>Como contratar um projeto?</summary><p>Comece pelo <a class="link" href="contato.html">contato</a>. Conte um pouco sobre você e o que deseja construir — retorno para agendarmos uma conversa.</p></details>
+    </div>
+  </section>
+</main>
+<script>
+// Os projetos (vêm do painel em window.PAINEL.projetos, se existir)
+var PROJETOS = (window.PAINEL && Array.isArray(PAINEL.projetos) && PAINEL.projetos.length) ? PAINEL.projetos : [
+ {id:"consultoria",titulo:"Consultoria de Imagem Estratégica",texto:"Um projeto que integra identidade, estética, comunicação e posicionamento. Uma construção que vai do autoconhecimento à materialização de uma imagem coerente com seus objetivos.",tags:"Imagem · Identidade · Marca pessoal",paraQuem:"Para quem deseja alinhar quem é ao que comunica, em um momento de mudança pessoal ou profissional.",etapas:"Conversa inicial · Diagnóstico de identidade · Cores, formas e estilo · Arquitetura de armário · Personal shopping · Fechamento estratégico.",entregaveis:"Dossiê de imagem, cartela de cores, guia de estilo, looks montados e lista de compras estratégica.",modalidade:"Presencial em Toledo – PR ou online."},
+ {id:"cores",titulo:"Cores, Formas & Estilo",texto:"Um projeto direcionado à compreensão da sua estética pessoal, explorando a comunicação das cores, proporções corporais e identidade de estilo.",tags:"Coloração pessoal · Biotipo · Estilo",paraQuem:"Para quem quer entender o que favorece e comunica sua essência.",etapas:"Análise de coloração · Leitura de formas e proporções · Identidade de estilo.",entregaveis:"Cartela de cores, guia de formas e direcionamento de estilo.",modalidade:"Presencial ou online."},
+ {id:"armario",titulo:"Arquitetura de Armário",texto:"A construção de um armário inteligente, funcional e coerente com sua identidade, rotina e posicionamento.",tags:"Closet cleaning · Montagem de looks · Curadoria",paraQuem:"Para quem tem muitas peças e a sensação de não ter o que vestir.",etapas:"Leitura do armário · Curadoria e desapego · Montagem de looks · Lista de lacunas.",entregaveis:"Armário organizado, looks registrados e lista estratégica de compras.",modalidade:"Presencial."},
+ {id:"shopping",titulo:"Personal Shopping",texto:"Uma curadoria estratégica de marcas, peças e acessórios, direcionada às necessidades reais do seu armário e à construção da sua assinatura de estilo.",tags:"Presencial · Online",paraQuem:"Para quem deseja comprar menos e melhor.",etapas:"Briefing · Pré-seleção de marcas e peças · Acompanhamento das compras.",entregaveis:"Peças escolhidas com intenção e combinações sugeridas.",modalidade:"Presencial ou online."},
+ {id:"marca",titulo:"Posicionamento & Marca Pessoal",texto:"A construção estratégica da sua narrativa, identidade visual, repertório e comunicação, alinhando percepção de valor aos seus objetivos pessoais e profissionais.",tags:"Branding pessoal · Reposicionamento · Ensaio estratégico",paraQuem:"Para profissionais que querem ser percebidos pelo valor que entregam.",etapas:"Diagnóstico de percepção · Narrativa e repertório · Identidade visual · Ensaio estratégico.",entregaveis:"Plataforma de marca pessoal, direção de imagem e ensaio fotográfico.",modalidade:"Presencial ou online."},
+ {id:"styling",titulo:"Styling & Direção Criativa",texto:"Curadoria estética e construção de narrativas visuais para campanhas, produções fotográficas e projetos de comunicação de marcas.",tags:"Campanhas · Editorial · Fashion styling",paraQuem:"Para marcas, fotógrafos e agências.",etapas:"Conceito · Moodboard · Produção · Direção no set.",entregaveis:"Conceito criativo, styling e acompanhamento da produção.",modalidade:"Sob demanda."},
+ {id:"corporativos",titulo:"Projetos Corporativos",texto:"Projetos desenvolvidos para empresas que compreendem a imagem e a comunicação como ferramentas de posicionamento, cultura e percepção de valor.",tags:"Consultoria empresarial · Talks · Workshops · Dress code",paraQuem:"Para empresas, lideranças e equipes.",etapas:"Diagnóstico · Proposta · Execução (talks, workshops, consultoria) · Acompanhamento.",entregaveis:"Manual de dress code, treinamentos e consultoria de imagem para equipes.",modalidade:"Presencial ou online."}
+];
+var fotos=["","b","d","c","","b","c"];
+document.getElementById("lista").innerHTML = PROJETOS.map(function(p,i){
+  var n=String(i+1).padStart(2,"0");
+  var info=[["Para quem",p.paraQuem],["Etapas",p.etapas],["Entregáveis",p.entregaveis],["Modalidade",p.modalidade]].filter(function(x){return x[1]});
+  return '<article class="projeto rv" id="'+(p.id||"p"+n)+'"><div class="num">'+n+'</div><div><h2 style="font-size:clamp(30px,3.4vw,44px)">'+p.titulo+'</h2><div class="tags">'+(p.tags||"")+'</div><p>'+p.texto+'</p>'+
+  (info.length?'<details><summary>Sobre o projeto</summary><dl>'+info.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join("")+'</dl></details>':'')+
+  '<p style="margin-top:30px"><a class="link" href="contato.html?projeto='+encodeURIComponent(p.titulo)+'">Solicitar proposta</a></p></div>'+
+  (p.foto?'<div class="foto"><img src="'+(window.PAINEL_URL||String)(p.foto)+'" alt="'+p.titulo+'" loading="lazy"></div>':'<div class="foto '+fotos[i%7]+'"></div>')+'</article>';
+}).join("");
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/atelie.js"></script>
+<script src="assets/cena.js"></script>
+<script src="assets/tech.js"></script>
+<script src="assets/geral.js"></script>
+<script src="assets/cena3d.js"></script>
+</body></html>
