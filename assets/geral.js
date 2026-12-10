@@ -48,3 +48,92 @@
     addEventListener("scroll", v, { passive: true }); v();
   } catch (e) { console.warn(e); }
 })();
+// assinatura: escreve quando aparece na tela
+(function () {
+  try {
+    var intro = document.querySelector(".intro");
+    document.querySelectorAll(".escreve").forEach(function (im) {
+      if (im.closest(".intro")) { im.style.setProperty("--dur", "1.9s"); im.classList.add("on"); return; }
+      if (im.closest(".n-hero")) { im.style.setProperty("--atraso", intro ? "2.4s" : ".3s"); im.style.setProperty("--dur", "3s"); }
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { im.classList.add("on"); io.disconnect(); } }, { threshold: .3 });
+      io.observe(im);
+      setTimeout(function () { var r = im.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) im.classList.add("on"); }, 1500);
+    });
+  } catch (e) { console.warn(e); }
+})();
+// topo da home: atrasa a entrada se houver abertura; foto sobe devagar ao rolar
+(function () {
+  try {
+    if (document.querySelector(".intro")) document.body.classList.add("com-intro");
+    var f = document.querySelector(".n-hero .n-foto"); if (!f || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    addEventListener("scroll", function () { var y = Math.min(scrollY, innerHeight); f.style.setProperty("--py", (y * -0.12).toFixed(1) + "px"); }, { passive: true });
+  } catch (e) { console.warn(e); }
+})();
+// Sobre: citação, linha do tempo e foto final animam ao rolar
+(function () {
+  try {
+    var cit = document.querySelector(".s-citacao"), tl = document.querySelector(".s-tl"), f2 = document.querySelector(".s-foto2");
+    if (!cit && !tl && !f2) return;
+    var itens = tl ? [].slice.call(tl.children) : [];
+    function passo() {
+      var H = innerHeight;
+      if (cit && cit.getBoundingClientRect().top < H * .75) cit.classList.add("on");
+      if (f2 && f2.getBoundingClientRect().top < H * .85) f2.classList.add("in");
+      if (tl) {
+        var r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (H * .6 - r.top) / r.height));
+        tl.style.setProperty("--p", p.toFixed(3));
+        itens.forEach(function (li) { if (li.getBoundingClientRect().top < H * .78) li.classList.add("on"); });
+      }
+    }
+    addEventListener("scroll", passo, { passive: true }); addEventListener("resize", passo); passo(); setInterval(passo, 600);
+  } catch (e) { console.warn(e); }
+})();
+// garante que toda assinatura .escreve apareça ao entrar na tela (inclusive rodapé criado via JS)
+(function () {
+  function checa() {
+    [].forEach.call(document.querySelectorAll("img.escreve:not(.on)"), function (im) {
+      var r = im.getBoundingClientRect();
+      if (r.top < innerHeight * .95 && r.bottom > 0) im.classList.add("on");
+    });
+  }
+  addEventListener("scroll", checa, { passive: true }); addEventListener("load", checa); setInterval(checa, 700);
+})();
+// frase da avó acende palavra por palavra conforme a rolagem
+(function () {
+  try {
+    var p = document.querySelector(".n-tinta-txt"); if (!p) return;
+    var sec = p.closest(".n-tinta");
+    (function quebra(n) {
+      [].slice.call(n.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w));
+            else { var s = document.createElement("span"); s.className = "pw"; s.textContent = w; f.appendChild(s); }
+          });
+          n.replaceChild(f, c);
+        } else if (c.nodeType === 1) quebra(c);
+      });
+    })(p);
+    var ws = p.querySelectorAll(".pw");
+    function passo() {
+      var r = sec.getBoundingClientRect(), H = innerHeight;
+      var k = Math.min(1, Math.max(0, (H * .85 - r.top) / (r.height * .75)));
+      sec.style.setProperty("--lin", Math.min(1, k * 2).toFixed(2));
+      var n = Math.round(k * ws.length * 1.15);
+      for (var i = 0; i < ws.length; i++) ws[i].classList.toggle("on", i < n);
+    }
+    addEventListener("scroll", passo, { passive: true }); addEventListener("resize", passo); passo();
+  } catch (e) { console.warn(e); }
+})();
+// contato: botões "Solicitar proposta" chegam com o serviço já marcado
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get("projeto"); if (!p) return;
+    var r = [].filter.call(document.querySelectorAll('input[name="universo"]'), function (i) { return i.value === p; })[0];
+    if (!r) { var map = { "Mentorias": "Imagem, Comunicação e Marca Pessoal" }; var v = map[p] || "Ainda não sei"; r = document.querySelector('input[name="universo"][value="' + v + '"]'); }
+    if (r) r.checked = true;
+    var m = document.getElementById("mensagem"); if (m && !m.value && p) m.value = "Tenho interesse em: " + p + ". ";
+  } catch (e) { console.warn(e); }
+})();

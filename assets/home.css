@@ -239,12 +239,12 @@ body.noir{background:#FAF9F6;color:var(--chumbo)}
 /* ===== tema claro: seções que continuam escuras ===== */
 .noir .rodape{background:#292929!important}
 .interna .dark,.interna .choc{color:var(--off)}
-.interna .dark{background:#292929!important}.interna .choc{background:#493B33!important}
+.interna .dark{background:#292929!important}.interna .choc{background:#33322F!important}
 .interna .dark h1,.interna .dark h2,.interna .dark h3,.interna .dark p,.interna .dark blockquote,.interna .dark .lead,
 .interna .choc h1,.interna .choc h2,.interna .choc h3,.interna .choc p,.interna .choc blockquote{color:var(--off)!important}
 .interna .dark .btn{border-color:rgba(241,239,232,.4);color:var(--off)}
 .interna .dark .btn:before{background:var(--off)!important}.interna .dark .btn:hover{color:#292929!important}
-.interna .pilares>div{background:#493B33!important}
+.interna .pilares>div{background:#33322F!important}
 .interna .pilares>div h3,.interna .pilares>div p{color:var(--off)!important}
 .n-painel-txt,.n-painel-txt h3{color:var(--off)!important}
 .n-painel-txt p{color:rgba(241,239,232,.8)!important}
@@ -386,7 +386,7 @@ header.top.some .wrap{box-shadow:none!important}header.top.some{transform:transl
 .n-hero{position:relative}
 .n-hero canvas.manequim{position:absolute!important;right:2%;top:12%;width:min(34vw,480px)!important;height:78%!important;z-index:1;pointer-events:none;opacity:0;animation:mqIn 1.6s .4s ease forwards}
 .n-hero .m-etapa{position:absolute!important;right:5%;bottom:6%;z-index:2;font:500 10px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(41,41,41,.55);pointer-events:none}
-.n-hero .m-etapa b{color:#493B33;font-weight:600}
+.n-hero .m-etapa b{color:#33322F;font-weight:600}
 .n-hero .m-etapa span{margin-left:14px;color:#292929}
 @keyframes mqIn{to{opacity:1}}
 @media (max-width:980px){
@@ -398,7 +398,7 @@ header.top.some .wrap{box-shadow:none!important}header.top.some{transform:transl
 /* ===== cenas 3D das páginas internas ===== */
 canvas.cena3d{position:absolute!important;right:1%;top:8%;width:min(38vw,500px)!important;height:86%!important;z-index:1!important;pointer-events:none;opacity:0;animation:mqIn 1.4s .3s ease forwards}
 .c3-etapa{position:absolute!important;right:5%;bottom:24px;z-index:2;font:500 10px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(41,41,41,.55);pointer-events:none}
-.c3-etapa b{color:#493B33;font-weight:600}.c3-etapa span{margin-left:14px;color:#292929}
+.c3-etapa b{color:#33322F;font-weight:600}.c3-etapa span{margin-left:14px;color:#292929}
 section.dark .c3-etapa,section.dark .c3-etapa span,section.dark .c3-etapa b{color:rgba(241,239,232,.7)}
 canvas.c3-sobre{inset:0!important;width:100%!important;height:100%!important;right:auto;top:0}
 main>section:first-child>.wrap,main>section:first-child>.narrow,main>section:first-child>.txt{position:relative;z-index:2}

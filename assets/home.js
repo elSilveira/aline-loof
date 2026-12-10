@@ -165,3 +165,10 @@
     });
   } catch (e) { console.warn(e); }
 })();
+// foto da Aline acompanha o mouse de leve (só computador)
+(function () {
+  try {
+    var f = document.querySelector(".n-hero .n-foto"); if (!f || !matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    addEventListener("pointermove", function (e) { f.style.setProperty("--fx", ((e.clientX / innerWidth - .5) * -18).toFixed(1) + "px"); f.style.setProperty("--fy", ((e.clientY / innerHeight - .5) * -10).toFixed(1) + "px"); }, { passive: true });
+  } catch (e) { console.warn(e); }
+})();

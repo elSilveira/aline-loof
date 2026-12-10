@@ -105,12 +105,12 @@ header.top.some{transform:translateY(-100%)}
 }
 /* palavra gigante vazada atrás da abertura */
 .hero,.page-hero,.cema-hero{position:relative;overflow:hidden}
-.gigante{position:absolute;left:-2vw;bottom:-4vw;font-family:var(--serif);font-weight:300;font-size:30vw;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(73,59,51,.16);pointer-events:none;white-space:nowrap;z-index:0;transform:translateX(var(--gx,0))}
+.gigante{position:absolute;left:-2vw;bottom:-4vw;font-family:var(--serif);font-weight:300;font-size:30vw;line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(51,50,47,.16);pointer-events:none;white-space:nowrap;z-index:0;transform:translateX(var(--gx,0))}
 .dark .gigante{-webkit-text-stroke-color:rgba(241,239,232,.12)}
 .hero .txt,.page-hero .wrap,.cema-hero>div:not(.gigante){position:relative;z-index:1}
 /* indicador de rolagem */
 .rolar{position:absolute;left:7vw;bottom:34px;z-index:2;display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--choc)}
-.rolar i{width:1px;height:46px;background:rgba(73,59,51,.2);position:relative;overflow:hidden}
+.rolar i{width:1px;height:46px;background:rgba(51,50,47,.2);position:relative;overflow:hidden}
 .rolar i:after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--choc);animation:desce 1.8s cubic-bezier(.7,0,.3,1) infinite}
 @keyframes desce{to{top:100%}}
 /* números de seção */

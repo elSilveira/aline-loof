@@ -12,9 +12,7 @@
   if (temIntro) {
     sessionStorage.setItem("al-intro", "1");
     var it = document.createElement("div"); it.className = "intro";
-    it.innerHTML = '<div class="nome">' + "ALINE LOOF".split("").map(function (c, i) {
-      return '<span style="animation-delay:' + (i * 70) + 'ms">' + (c === " " ? "&nbsp;" : c) + "</span>";
-    }).join("") + '</div><div class="linha"></div><small>Imagem · Comunicação · Marca pessoal</small><b class="cont">000</b><i class="barra"></i>';
+    it.innerHTML = '<div class="nome-ass"><img class="escreve" src="assets/assinatura.png" alt=""></div><div class="linha"></div><small>Imagem · Comunicação · Marca pessoal</small><b class="cont">000</b><i class="barra"></i>';
     body.appendChild(it);
     (function () { var c = it.querySelector(".cont"), br = it.querySelector(".barra"), t0 = performance.now();
       (function passo(t) { var k = Math.min(1, (t - t0) / 2000), e = 1 - Math.pow(1 - k, 2.4);

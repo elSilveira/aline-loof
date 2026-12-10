@@ -17,7 +17,7 @@
   seguro(function () {
     if (pagina !== "home" || document.body.classList.contains("noir")) return;
     var foto = document.querySelector(".hero .foto"); if (!foto) return;
-    var cores = [["#292929", "Chumbo", "#F1EFE8"], ["#493B33", "Chocolate", "#F1EFE8"], ["#B8B3AA", "Greige", "#292929"], ["#F1EFE8", "Off-white", "#292929"], ["#FFFFFF", "Branco", "#292929"]];
+    var cores = [["#292929", "Chumbo", "#F1EFE8"], ["#33322F", "Chocolate", "#F1EFE8"], ["#B8B3AA", "Greige", "#292929"], ["#F1EFE8", "Off-white", "#292929"], ["#FFFFFF", "Branco", "#292929"]];
     var l = document.createElement("button");
     l.className = "leque"; l.type = "button"; l.setAttribute("aria-label", "Cartela de cores da marca");
     l.style.background = "none"; l.style.border = "0"; l.style.padding = "0";

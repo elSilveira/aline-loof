@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /area-de-membro
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://alineloof.com/sitemap.xml

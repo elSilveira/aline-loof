@@ -30,7 +30,7 @@
     "  vec3 luz = normalize(vec3(-0.4, 0.6, 0.8));",
     "  float dif = clamp(dot(n, luz), 0.0, 1.0);",
     "  float bri = pow(clamp(dot(reflect(-luz, n), vec3(0.0,0.0,1.0)), 0.0, 1.0), 40.0);",
-    "  vec3 escuro = mix(vec3(0.10,0.10,0.10), vec3(0.17,0.14,0.12), tom);",
+    "  vec3 escuro = mix(vec3(0.10,0.10,0.10), vec3(0.155,0.155,0.155), tom);",
     "  vec3 claro  = mix(vec3(0.55,0.53,0.50), vec3(0.72,0.69,0.64), tom);",
     "  vec3 c = mix(escuro, claro, dif*0.85);",
     "  c += bri * 0.22;",

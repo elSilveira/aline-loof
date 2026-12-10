@@ -54,7 +54,7 @@ body.com-cursor a,body.com-cursor button,body.com-cursor summary{cursor:pointer!
 /* ===== placas premium no lugar das fotos (até chegarem as reais) ===== */
 .foto{background:radial-gradient(120% 80% at 20% 0%,#4a4541 0%,#2b2927 45%,#1c1b1a 100%)!important;filter:none!important}
 .foto.b{background:radial-gradient(120% 80% at 80% 0%,#d9d4cb 0%,#b8b3aa 55%,#958f86 100%)!important}
-.foto.c{background:radial-gradient(120% 80% at 30% 0%,#5a4a40 0%,#3d322b 50%,#241e1a 100%)!important}
+.foto.c{background:radial-gradient(120% 80% at 30% 0%,#4d4c49 0%,#323130 50%,#1d1d1c 100%)!important}
 .foto.d{background:radial-gradient(120% 80% at 50% 0%,#f6f4ef 0%,#e6e2da 60%,#cfcac1 100%)!important}
 .foto>.mono{position:absolute;inset:14px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;pointer-events:none}
 .foto.b>.mono,.foto.d>.mono{border-color:rgba(41,41,41,.14)}

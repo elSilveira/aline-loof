@@ -57,14 +57,15 @@
       return L; } }
   };
   var ROT = {
-    sobre: ["Iracema, a avó", "O ateliê", "Imagem", "Identidade", "Coerência"],
-    projetos: ["Consultoria de Imagem", "Cores, Formas & Estilo", "Arquitetura de Armário", "Personal Shopping", "Marca Pessoal", "Styling", "Corporativo"],
-    mentorias: ["Autoimagem", "Autoestima", "Autossegurança"],
-    cema: ["Afeto", "Memória", "Tecido", "Costura"],
-    journal: ["Repertório", "Reflexões", "Comportamento", "História da moda"],
-    contato: ["Você", "Sua história", "Seu momento", "Seus objetivos"]
+    sobre: ["Iracema", "A mãe", "O ateliê", "Cema · 2021", "Identidade"],
+    projetos: ["Marca Pessoal", "Identidade e Estilo", "Corporativos", "Assessoria", "Dress Code", "Styling", "Coloração", "Visagismo"],
+    mentorias: ["Auto imagem", "Auto estima", "Auto segurança"],
+    cema: ["Sob medida", "Exclusivo", "Intenção", "Iracema"],
+    repertorio: ["Repertório", "Coerência", "Narrativa", "Visão de mundo"],
+    contato: ["Identidade", "Repertório", "Posicionamento", "Direção"]
   };
-  var C = CENAS[pg]; if (!C) return;
+  var C = CENAS[pg === "repertorio" ? "journal" : pg]; if (!C) return;
+  if (pg === "sobre" && document.querySelector("main > section .foto img")) return;
   var sec = document.querySelector("main > section"); if (!sec) return;
   try {
     var escuro = sec.classList.contains("dark") || pg === "sobre";
@@ -79,7 +80,7 @@
     function rs() { var r = DPR(); cv.width = cv.clientWidth * r; cv.height = cv.clientHeight * r; }
     addEventListener("resize", rs); rs();
     new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v && !vis) requestAnimationFrame(draw); vis = v; }).observe(cv);
-    var base = escuro ? "241,239,232" : "41,41,41", acc = escuro ? "184,179,170" : "73,59,51";
+    var base = escuro ? "241,239,232" : "41,41,41", acc = escuro ? "184,179,170" : "51,50,47";
     function draw() {
       if (!vis) return;
       var t = calmo ? 0 : (performance.now() - t0) / 16, w = cv.width, h = cv.height, dp = DPR();
@@ -111,7 +112,7 @@
         var ki = Math.max(0, Math.min(1, (kr - i * .12) * 2)), fr = q[2] < 0, al = ki * (fr ? .9 : .22);
         cx.strokeStyle = "rgba(" + acc + "," + (al * .6) + ")"; cx.lineWidth = dp; cx.beginPath(); cx.moveTo(c[0], c[1]); cx.lineTo(q[0], q[1]); cx.stroke();
         cx.fillStyle = "rgba(" + acc + "," + al + ")"; cx.beginPath(); cx.arc(q[0], q[1], 2.5 * dp, 0, PI2); cx.fill();
-        cx.font = "italic " + (fr ? 400 : 300) + " " + fs + "px 'Cormorant Garamond', serif"; cx.textAlign = q[0] > w / 2 ? "left" : "right";
+        cx.font = "italic " + (fr ? 400 : 300) + " " + fs + "px 'EB Garamond', serif"; cx.textAlign = q[0] > w / 2 ? "left" : "right";
         cx.fillStyle = "rgba(" + base + "," + al + ")"; cx.fillText(txt, q[0] + (q[0] > w / 2 ? 8 : -8) * dp, q[1] + fs * .3);
       });
       if (!calmo) requestAnimationFrame(draw);

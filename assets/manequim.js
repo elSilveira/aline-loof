@@ -42,7 +42,7 @@
       var built = calmo ? N : Math.min(N, (t / 48) % ciclo), st = Math.min(N - 1, Math.floor(built));
       var f = function (k) { return Math.max(0, Math.min(1, built - k)); };
       lv.innerHTML = "<b>" + String(st + 1).padStart(2, "0") + "</b> / " + String(N).padStart(2, "0") + "<span>" + ET[st] + "</span>";
-      var C = function (a) { return "rgba(41,41,41," + a + ")"; }, CH = function (a) { return "rgba(73,59,51," + a + ")"; };
+      var C = function (a) { return "rgba(41,41,41," + a + ")"; }, CH = function (a) { return "rgba(51,50,47," + a + ")"; };
 
       // chão: elipse e grade suave
       cx.setLineDash([2 * dp, 6 * dp]);
@@ -102,7 +102,7 @@
         g.addColorStop(0, "rgba(184,179,170," + (.35 * k7) + ")"); g.addColorStop(1, "rgba(184,179,170,0)");
         cx.fillStyle = g; cx.beginPath(); cx.arc(c[0], c[1], s * 2.4, 0, Math.PI * 2); cx.fill();
         var m = P(0, 11.6 + Math.sin(t / 40) * .15, 0);
-        cx.fillStyle = "rgba(73,59,51," + (.85 * k7) + ")"; cx.font = "italic 300 " + Math.round(s * .9) + "px 'Cormorant Garamond', serif"; cx.textAlign = "center"; cx.fillText("AL", m[0], m[1]);
+        cx.fillStyle = "rgba(51,50,47," + (.85 * k7) + ")"; cx.font = "italic 300 " + Math.round(s * .9) + "px 'EB Garamond', serif"; cx.textAlign = "center"; cx.fillText("AL", m[0], m[1]);
       }
       // cotas laterais
       if (built > 4.5) {

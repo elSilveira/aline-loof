@@ -1,0 +1,92 @@
+/* ===== Área de membro e painel ===== */
+body[data-pagina="membro"] .cena3d,body[data-pagina="membro"] .c3-etapa,body[data-pagina="admin"] .cena3d{display:none!important}
+.am{background:#F1EFE8;min-height:100vh;padding:0!important}
+.am-tela{display:none}
+.am-tela.on{display:block;animation:amIn .8s var(--ease,cubic-bezier(.2,.7,.2,1)) both}
+@keyframes amIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.am-ini.on{display:flex;min-height:100vh;align-items:center;justify-content:center}
+.am-loader{display:flex;gap:10px}
+.am-loader span{width:7px;height:7px;border-radius:50%;background:#292929;animation:pt 1.2s infinite ease-in-out}
+.am-loader span:nth-child(2){animation-delay:.15s}.am-loader span:nth-child(3){animation-delay:.3s}
+@keyframes pt{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:none}}
+
+/* login / senha */
+.am-auth.on{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:100vh}
+.am-lado{position:relative;overflow:hidden;background:#1d2027}
+.am-lado img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;animation:desZoom 3s var(--ease) both}
+.am-lado::after{content:"";position:absolute;inset:20px;border:1px solid rgba(241,239,232,.22)}
+.am-caixa{align-self:center;padding:140px 8vw 80px;max-width:640px}
+.am-caixa h1{font:400 clamp(44px,5vw,76px)/1.02 'EB Garamond',serif!important;letter-spacing:-.02em!important;margin:22px 0 18px!important;color:#292929}
+.am-caixa h1 em{font-style:italic}
+.am-sub{color:#6e6a64!important;max-width:460px;margin:0 0 44px!important}
+.am-form{display:grid;gap:30px;max-width:440px}
+.am-form .btn{justify-self:start;display:inline-flex;gap:14px;align-items:center;margin-top:8px}
+.btn.ocupado{opacity:.6;pointer-events:none}
+.am-msg{margin:0!important;font-size:14px;color:#292929;min-height:20px}
+.am-msg.erro{color:#9b3b30}
+.am-nota{font-size:13px!important;color:#8a857d!important;margin:0!important}
+.am-nota a{color:#292929;text-decoration:underline}
+.am-aviso.on{display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+.am-aviso .am-caixa{padding:120px 24px}
+.am-aviso .am-sub{margin:0 auto 40px!important}
+
+/* dossiê */
+.am-dossie.on{padding:130px 6vw 100px}
+.am-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;max-width:1000px;margin:0 auto 46px;padding-bottom:34px;border-bottom:1px solid rgba(41,41,41,.14)}
+.am-topo h1{font:400 clamp(38px,4.6vw,66px)/1.02 'EB Garamond',serif!important;letter-spacing:-.02em!important;margin:18px 0 10px!important;color:#292929}
+.am-meta{margin:0!important;font-size:13px;color:#8a857d!important;letter-spacing:.02em}
+.am-acoes{display:flex;align-items:center;gap:26px;flex-shrink:0}
+.am-acoes .btn{display:inline-flex;gap:12px;align-items:center}
+.am-acoes .btn[disabled]{opacity:.45;cursor:default}
+.am-acoes .link{background:none;border:0;cursor:pointer;font:500 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#292929;border-bottom:1px solid #292929;padding:0 0 6px}
+.am-papel{max-width:1000px;margin:0 auto;background:#fff;box-shadow:0 30px 80px -40px rgba(41,41,41,.35);padding:clamp(40px,7vw,96px) clamp(26px,8vw,110px);min-height:60vh;position:relative}
+
+/* loading */
+.am-carregando{text-align:center;padding:30px 0}
+.am-fio{width:min(320px,70%);height:1px;background:rgba(41,41,41,.12);margin:0 auto 26px;overflow:hidden;position:relative}
+.am-fio i{position:absolute;left:0;top:0;height:100%;width:40%;background:#292929;animation:fio 1.6s infinite cubic-bezier(.65,0,.35,1)}
+@keyframes fio{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+#d-load-txt{font:400 italic 22px/1.3 'EB Garamond',serif!important;color:#6e6a64!important;margin:0 0 50px!important;transition:opacity .4s}
+.am-esq{display:grid;gap:16px;text-align:left}
+.am-esq span{display:block;height:12px;border-radius:2px;background:linear-gradient(90deg,#efede7 0%,#f8f7f3 50%,#efede7 100%);background-size:200% 100%;animation:brilho 1.6s infinite linear}
+.am-esq span.h{height:26px;margin-top:22px}
+@keyframes brilho{to{background-position:-200% 0}}
+
+/* conteúdo do documento */
+.am-doc{font:400 16.5px/1.8 Inter,sans-serif;color:#33322f;overflow-wrap:break-word}
+.am-doc.entra>*{animation:amIn .9s var(--ease) both}
+.am-doc.entra>*:nth-child(2){animation-delay:.06s}.am-doc.entra>*:nth-child(3){animation-delay:.12s}.am-doc.entra>*:nth-child(n+4){animation-delay:.18s}
+.am-doc h1,.am-doc h2,.am-doc h3,.am-doc h4{font-family:'EB Garamond',serif!important;font-weight:400;color:#292929;letter-spacing:-.01em!important;line-height:1.15}
+.am-doc h1{font-size:clamp(34px,4vw,50px);margin:0 0 28px}
+.am-doc h2{font-size:clamp(28px,3vw,38px);margin:56px 0 18px;padding-top:30px;border-top:1px solid rgba(41,41,41,.1)}
+.am-doc h3{font-size:24px;margin:38px 0 12px}
+.am-doc h4{font-size:19px;margin:28px 0 8px}
+.am-doc p{margin:0 0 16px}
+.am-doc .subtitulo{font:400 italic 22px/1.4 'EB Garamond',serif;color:#6e6a64}
+.am-doc strong{color:#292929;font-weight:500}
+.am-doc ul,.am-doc ol{margin:0 0 18px;padding-left:22px}
+.am-doc li{margin-bottom:6px}
+.am-doc img{max-width:100%;height:auto;display:block;margin:26px auto}
+.am-doc table{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px}
+.am-doc td,.am-doc th{border:1px solid rgba(41,41,41,.14);padding:10px 12px;vertical-align:top}
+.am-doc a{color:#292929;text-decoration:underline}
+.am-vazio{text-align:center;padding:60px 0;font:400 italic 24px/1.5 'EB Garamond',serif;color:#6e6a64}
+.am-vazio p{margin:0 0 8px!important}
+.am-doc-pdf{padding:0;font-size:12.5px}
+.am-doc-pdf h2{break-before:auto;page-break-inside:avoid}
+.am-doc-pdf img,.am-doc-pdf table{page-break-inside:avoid}
+
+@media (max-width:980px){
+  .am-auth.on{grid-template-columns:1fr}
+  .am-lado{height:38vh}
+  .am-caixa{padding:46px 24px 70px}
+  .am-dossie.on{padding:100px 16px 70px}
+  .am-topo{flex-direction:column;align-items:flex-start;gap:22px}
+  .am-papel{padding:34px 22px}
+  .am-doc{font-size:15.5px}
+}
+/* cabeçalho legível sobre a foto da área de membro */
+body[data-pagina="membro"] header.top:not(.solid){background:rgba(241,239,232,.94);backdrop-filter:blur(10px)}
+body[data-pagina="membro"] .am-auth.on{min-height:calc(100vh - 0px)}
+body[data-pagina="membro"] .am-lado{margin-top:var(--hdr,76px)}
+@media (max-width:980px){body[data-pagina="membro"] .am-lado{margin-top:64px}}

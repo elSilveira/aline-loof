@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<script src="https://painel-aureon.vercel.app/painel.js" data-projeto="aline-loof"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F1EFE8">
+<title>Área de membro · Aline Loof</title>
+<!-- seo -->
+<meta name="description" content="Área exclusiva para clientes e mentorados de Aline Loof.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://alineloof.com/area-de-membro">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Aline Loof">
+<meta property="og:title" content="Área de membro · Aline Loof"><meta property="og:description" content="Área exclusiva para clientes e mentorados de Aline Loof."><meta property="og:url" content="https://alineloof.com/area-de-membro"><meta property="og:image" content="https://alineloof.com/assets/aline-preto.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Área de membro · Aline Loof"><meta name="twitter:description" content="Área exclusiva para clientes e mentorados de Aline Loof."><meta name="twitter:image" content="https://alineloof.com/assets/aline-preto.jpg">
+<meta name="theme-color" content="#F1EFE8"><meta name="author" content="Aline Loof">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Área de membro · Aline Loof", "url": "https://alineloof.com/area-de-membro", "description": "Área exclusiva para clientes e mentorados de Aline Loof.", "isPartOf": {"@id": "https://alineloof.com/#site"}, "about": {"@id": "https://alineloof.com/#aline"}, "inLanguage": "pt-BR"}</script>
+<!-- /seo -->
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/atelie.css">
+<link rel="stylesheet" href="assets/cena.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/pro.css">
+<link rel="stylesheet" href="assets/final.css">
+<link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/membro.css">
+</head>
+<body data-pagina="membro" class="noir interna">
+<main>
+  <section class="am" id="am">
+    <!-- carregando -->
+    <div class="am-tela am-ini on" data-tela="ini"><div class="am-loader"><span></span><span></span><span></span></div></div>
+
+    <!-- login -->
+    <div class="am-tela am-auth" data-tela="login">
+      <div class="am-lado"><img src="assets/aline-preto.jpg" alt="" loading="lazy"></div>
+      <div class="am-caixa">
+        <span class="h-eyebrow"><i></i>Área de membro</span>
+        <h1>Seu espaço <em>exclusivo.</em></h1>
+        <p class="am-sub">Entre com o e-mail e a senha cadastrados no convite.</p>
+        <form class="am-form" id="f-login">
+          <div class="campo"><input id="l-email" type="email" required autocomplete="email" placeholder=" "><label for="l-email">E-mail</label></div>
+          <div class="campo"><input id="l-senha" type="password" required autocomplete="current-password" placeholder=" "><label for="l-senha">Senha</label></div>
+          <button class="btn" type="submit">Entrar <span>→</span></button>
+          <p class="am-msg" aria-live="polite"></p>
+          <p class="am-nota">Esqueceu a senha ou ainda não recebeu o convite? <a href="contato.html?projeto=%C3%81rea%20de%20membro">Fale com a Aline</a>.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- criar senha (convite / redefinição) -->
+    <div class="am-tela am-auth" data-tela="senha">
+      <div class="am-lado"><img src="assets/aline-preto.jpg" alt="" loading="lazy"></div>
+      <div class="am-caixa">
+        <span class="h-eyebrow"><i></i>Boas-vindas</span>
+        <h1>Crie sua <em>senha.</em></h1>
+        <p class="am-sub">Escolha uma senha com pelo menos 8 caracteres para acessar seu dossiê sempre que quiser.</p>
+        <form class="am-form" id="f-senha">
+          <div class="campo"><input id="s-1" type="password" minlength="8" required autocomplete="new-password" placeholder=" "><label for="s-1">Nova senha</label></div>
+          <div class="campo"><input id="s-2" type="password" minlength="8" required autocomplete="new-password" placeholder=" "><label for="s-2">Repita a senha</label></div>
+          <button class="btn" type="submit">Salvar e entrar <span>→</span></button>
+          <p class="am-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- aviso (link expirado, bloqueado...) -->
+    <div class="am-tela am-aviso" data-tela="aviso"><div class="am-caixa"><span class="h-eyebrow"><i></i>Área de membro</span><h1 id="av-t"></h1><p class="am-sub" id="av-p"></p><a class="btn" href="area-de-membro">Ir para o login</a></div></div>
+
+    <!-- dossiê -->
+    <div class="am-tela am-dossie" data-tela="dossie">
+      <header class="am-topo">
+        <div><span class="h-eyebrow"><i></i>Seu dossiê</span><h1 id="d-titulo">Dossiê</h1><p class="am-meta" id="d-meta"></p></div>
+        <div class="am-acoes">
+          <button class="btn" id="b-pdf" type="button" disabled>Baixar em PDF <span>↓</span></button>
+          <button class="link" id="b-sair" type="button">Sair</button>
+        </div>
+      </header>
+      <div class="am-papel">
+        <div class="am-carregando" id="d-load">
+          <div class="am-fio"><i></i></div>
+          <p id="d-load-txt">Preparando seu dossiê…</p>
+          <div class="am-esq"><span style="width:62%"></span><span style="width:88%"></span><span style="width:74%"></span><span style="width:91%"></span><span style="width:40%"></span><span class="h" style="width:55%"></span><span style="width:86%"></span><span style="width:79%"></span></div>
+        </div>
+        <article class="am-doc" id="d-doc" hidden></article>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/atelie.js"></script>
+<script src="assets/cena.js"></script>
+<script src="assets/tech.js"></script>
+<script src="assets/geral.js"></script>
+<script type="module" src="assets/membro.js"></script>
+</body></html>
